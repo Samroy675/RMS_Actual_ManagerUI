@@ -22,14 +22,14 @@ export const JobProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const fetchJobs = async () => {
     try {
-      const token = localStorage.getItem("rms_token"); // ✅ correct token key
+      const token = localStorage.getItem("rms_token");
       if (!token) return;
 
       const response = await axios.get("/admin/JobRequirements", {
         headers: { Authorization: `Bearer ${token}` },
       });
 
-      setJobs(Array.isArray(response.data) ? response.data : []);// ✅ update state
+      setJobs(Array.isArray(response.data) ? response.data : []);
       console.log("Fetched jobs:", response.data);
     } catch (error) {
       console.error("Failed to fetch jobs", error);
@@ -38,26 +38,23 @@ export const JobProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
-
-
   const addJob = async (job: Partial<JobRequirement>) => {
     try {
       const newJob = await reqApi.addJobRequirement(job);
       setJobs((prev) => [...prev, newJob]);
       return newJob;
     } catch (err) {
-      console.error("Failed to add job", err); // ✅ This should log the real issue
+      console.error("Failed to add job", err);
       return null;
     }
   };
 
-
-
   const updateJob = async (job: JobRequirement) => {
     try {
       const updated = await reqApi.updateJobRequirement(job.requirementId, job);
-      // Update
-      setJobs(prev => prev.map(j => j.requirementId === updated.requirementId ? updated : j));
+      setJobs((prev) =>
+        prev.map((j) => (j.requirementId === updated.requirementId ? updated : j))
+      );
       return updated;
     } catch (err) {
       console.error("Failed to update job", err);
@@ -68,8 +65,7 @@ export const JobProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const deleteJob = async (id: number) => {
     try {
       await reqApi.deleteJobRequirement(id);
-      //delete
-      setJobs(prev => prev.filter(j => j.requirementId !== id));
+      setJobs((prev) => prev.filter((j) => j.requirementId !== id));
     } catch (err) {
       console.error("Failed to delete job", err);
       throw err;
@@ -78,8 +74,9 @@ export const JobProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const approveJob = async (id: number) => {
     try {
-      await api.put(`/admin/JobRequirements/${id}/status`, null, { params: { status: "Approved" } });
-      // Refresh jobs safely
+      await api.put(`/admin/JobRequirements/${id}/status`, null, {
+        params: { status: "Approved" },
+      });
       await fetchJobs();
     } catch (err) {
       console.error("Failed to approve job", err);
@@ -89,10 +86,9 @@ export const JobProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   useEffect(() => {
     fetchJobs();
-    // ⚠ No dependencies to avoid infinite loop
   }, []);
 
-  if (loading) return <div>Loading jobs...</div>; // optional loading fallback
+  if (loading) return <div>Loading jobs...</div>;
 
   return (
     <JobContext.Provider

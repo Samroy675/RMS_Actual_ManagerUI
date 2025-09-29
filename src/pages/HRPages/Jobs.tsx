@@ -1,14 +1,16 @@
-import React, { useContext } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { applicants } from "../../data/model";
-import { JobContext } from "../../contexts/JobContext";
+import { useJobs } from "../../contexts/JobContext";
 import { Users, Clock, Briefcase } from "lucide-react";
 
 const Jobs: React.FC = () => {
-  const { jobs } = useContext(JobContext);
+  const { jobs } = useJobs();
   const totalApplicants = applicants.length;
 
-  const approvedJobs = jobs.filter((job) => job.status === "Approved");
+  const approvedJobs = Array.isArray(jobs)
+    ? jobs.filter((job) => job?.status === "Approved")
+    : [];
 
   return (
     <div className="container-fluid py-4">
@@ -45,32 +47,32 @@ const Jobs: React.FC = () => {
             </div>
           ) : (
             approvedJobs.map((job) => (
-              <div key={job.requirement_id} className="card mb-4 shadow-sm border-0">
+              <div key={job.requirementId} className="card mb-4 shadow-sm border-0">
                 <div className="card-body p-4">
                   <div className="d-flex justify-content-between align-items-start mb-3">
-                    <h3 className="card-title h4 mb-0">{job.job_title}</h3>
+                    <h3 className="card-title h4 mb-0">{job.jobTitle}</h3>
                     <span className="badge bg-light text-primary fs-6">Active</span>
                   </div>
 
                   <div className="row text-muted mb-3">
                     <div className="col-auto">
                       <Clock size={16} className="me-1" />
-                      {job.years_experience} years
+                      {job.yearsExperience} years
                     </div>
                     <div className="col-auto">
                       <Users size={16} className="me-1" />
-                      {job.number_of_openings} openings
+                      {job.numberOfOpenings} openings
                     </div>
                   </div>
 
-                  <p className="card-text text-muted mb-4">{job.job_description}</p>
+                  <p className="card-text text-muted mb-4">{job.jobDescription}</p>
 
                   <div className="mb-4">
                     <h6 className="text-muted mb-2">
                       <span className="text-warning">🔧</span> Required Skills
                     </h6>
                     <div className="d-flex flex-wrap gap-2">
-                      {job.required_skills.split(",").map((skill, index) => (
+                      {job.requiredSkills.split(",").map((skill, index) => (
                         <span key={index} className="badge bg-light text-dark border">
                           {skill.trim()}
                         </span>
@@ -80,10 +82,10 @@ const Jobs: React.FC = () => {
 
                   <div className="d-flex justify-content-between align-items-center">
                     <div className="text-muted">
-                      <span className="text-danger">🎯</span> {job.number_of_rounds} interview rounds
+                      <span className="text-danger">🎯</span> {job.numberOfRounds} interview rounds
                     </div>
                     <Link
-                      to={`/hr/applicants/${job.requirement_id}`}
+                      to={`/hr/applicants/${job.requirementId}`}
                       className="btn btn-dark btn-lg px-4"
                     >
                       View Applicants →
