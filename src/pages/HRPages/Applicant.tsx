@@ -11,7 +11,7 @@ const Applicant: React.FC = () => {
   const [applicantStatus, setApplicantStatus] = useState<string>('');
 
   const applicant = applicants.find(a => a.id === Number(applicantId));
-  const job = applicant ? jobs.find(j => j.id === applicant.jobId) : null;
+  const job = applicant ? jobs.find(j => j.JobId === applicant.jobId) : null;
 
   React.useEffect(() => {
     if (applicant) {
@@ -54,7 +54,7 @@ const Applicant: React.FC = () => {
   return (
     <div className="container-fluid py-4">
       <div className="mb-4">
-        <Link to={`/applicants/${job.id}`} className="btn btn-link text-decoration-none p-0 mb-3">
+        <Link to={`/applicants/${job.JobId}`} className="btn btn-link text-decoration-none p-0 mb-3">
           <ArrowLeft size={16} className="me-1" />
           Back to Applicants
         </Link>
@@ -119,15 +119,15 @@ const Applicant: React.FC = () => {
                   <h5 className="card-title fw-bold mb-3">Position Applied</h5>
                   <div className="row mb-2">
                     <div className="col-sm-5 text-muted">Role:</div>
-                    <div className="col-sm-7 fw-bold">{job.title}</div>
+                    <div className="col-sm-7 fw-bold">{job.JobTitle}</div>
                   </div>
                   <div className="row mb-2">
                     <div className="col-sm-5 text-muted">Experience:</div>
-                    <div className="col-sm-7">{job.experience} required</div>
+                    <div className="col-sm-7">{job.YearsExperience} required</div>
                   </div>
                   <div className="row">
                     <div className="col-sm-5 text-muted">Rounds:</div>
-                    <div className="col-sm-7">{job.interviewRounds} interview rounds</div>
+                    <div className="col-sm-7">{job.NumberOfRounds} interview rounds</div>
                   </div>
                 </div>
               </div>
@@ -187,18 +187,18 @@ const Applicant: React.FC = () => {
             </div>
             <div className="card-body">
               <div className="mb-3">
-                <strong className="text-muted">Experience:</strong> {job.experience}
+                <strong className="text-muted">Experience:</strong> {job.YearsExperience}
               </div>
               <div className="mb-3">
-                <strong className="text-muted">Openings:</strong> {job.openings}
+                <strong className="text-muted">Openings:</strong> {job.NumberOfOpenings}
               </div>
               <div className="mb-4">
-                <strong className="text-muted">Rounds:</strong> {job.interviewRounds}
+                <strong className="text-muted">Rounds:</strong> {job.NumberOfRounds}
               </div>
               
               <h6 className="fw-bold mb-2">Required Skills</h6>
               <div className="d-flex flex-wrap gap-1">
-                {job.requiredSkills.map((skill, index) => (
+                {job.RequiredSkills.map((skill, index) => (
                   <span key={index} className="badge bg-light text-dark border small">
                     {skill}
                   </span>

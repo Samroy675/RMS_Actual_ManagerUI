@@ -4,7 +4,8 @@ import { JobContext } from '../../contexts/JobContext';
 import { Briefcase, Users, Clock, Calendar } from 'lucide-react';
 
 const Dashboard: React.FC = () => {
-  const { jobs } = useContext(JobContext);
+  const jobContext = useContext(JobContext);
+  const jobs = jobContext?.jobs ?? [];
   const activeJobs = jobs.filter(job => job.status === "Approved").length;
   const totalApplications = applicants.length;
   const pendingReview = applicants.filter(a => a.status === "Applied" || a.status === "In Progress").length;
